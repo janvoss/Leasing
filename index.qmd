@@ -13,4 +13,6 @@ generate_svg(qr, filename = "qr-titel.svg")
 |:-----------------:|:--------------------------------------------------:|
 | ![logo](logo.png) |    ![](qr-titel.svg){width="30%"}              |
 
-# Start {-}
+# Kontakt {-}
+
+jan.vosswinkel@hfwu.de
