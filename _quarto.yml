@@ -11,6 +11,10 @@ book:
 
   chapters:
     - index.qmd
+    - Herausforderungen.qmd
+    - Leasing-Transformation.qmd
+    - Ordnungspolitik.qmd
+    - Fazit.qmd
 
 
 #bibliography: Makro.bib
