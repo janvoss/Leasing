@@ -1,0 +1,30 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Ordnungspolitische Herausforderungen für den Leasingsmarkt in der Transformation"
+  subtitle: "Skizze" 
+  author: "Prof. Dr. Jan S. Voßwinkel"
+  language:  _language.yml
+  repo-url: https://github.com/janvoss/Leasing.git
+
+  chapters:
+    - index.qmd
+
+
+#bibliography: Makro.bib
+#csl: dresden.csl #Ohne funktioniert es gut, mit nicht. 
+# Aber warum? Und was ist mit Herausgeberwerken (Hrsg vs. Ed?)
+lang: de
+
+format:
+  html:
+    css: custom.css
+    theme: cosmo
+    code-fold: true
+    code-overflow: wrap
+    
+
+editor: source
+
