@@ -177,3 +177,187 @@ print(f"Grafik gespeichert unter: {output_path}")
 ```
 
 ![Herausforderungen](mobilitaetsleasing_2026_strukturwandel.svg)
+
+```{python}
+#| output: false
+
+# Reihenfolge angepasst
+
+from graphviz import Digraph
+# from IPython.display import display, SVG
+
+dot = Digraph(
+    name="Leasingmarkt_Strukturwandel_2026",
+    comment="Herausforderungen und Gegenstrategien im Mobilitätsleasing 2026",
+    format="svg",
+)
+
+dot.attr(
+    rankdir="TD",
+    bgcolor="white",
+    fontname="Liberation Serif",
+    fontsize="14",
+    nodesep="0.40",
+    ranksep="0.95",
+ #   splines="polyline",
+    label=(
+        "Mobilitätsleasing 2026: Strukturwandel, Treiber und Gegenstrategien\n"
+        "(Anker: 52,4 % Pkw-Leasinganteil in DE 2025; BEV-Verträge H1/2026 > +50 %)"
+    ),
+    labelloc="t",
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fillcolor="#FAFAFA",
+    color="#4A5568",
+    penwidth="1.0",
+    fontname="Liberation Serif",
+    fontsize="10",
+    margin="0.16,0.11",
+)
+
+dot.attr("edge", color="#4A5568", arrowsize="0.7", penwidth="1.0")
+
+# Cluster 1: Die fünf Themenfelder
+with dot.subgraph(name="cluster_felder") as c:
+    c.attr(
+        label="Fünf zentrale Herausforderungen (2026)",
+        style="rounded,dashed",
+        color="#A0AEC0",
+        fillcolor="#F7FAFC",
+        fontsize="11",
+        fontcolor="#2D3748",
+    )
+    c.node(
+        "F1",
+        "1. Restwertrisiko & Technologieoffenheit\n"
+        "• BEV-Sprungrisiken, Preissenkungen, Förderpolitik\n"
+        "• Fragmentierung (Land: BEV | Stadt: Benziner | B2B: Diesel)",
+    )
+    c.node(
+        "F2",
+        "2. Preissensibilität & Margendruck\n"
+        "• Vollkosten-Transparenz (Preisgewicht ~43 %)\n"
+        "• Schere: Verträge +2 %, Volumen -1 % (H1/2026)\n"
+        "• Werkstatt-, Ersatzteil- & Versicherungskosten",
+    )
+    c.node(
+        "F3",
+        "3. Flexiblere Nutzungsmodelle\n"
+        "• Auto-Abo wächst dynamischer als 24–48M-Leasing\n"
+        "• Wettbewerb um Privatkunden (Captives, Banken, Apps)",
+    )
+    c.node(
+        "F4",
+        "4. Konjunkturelle Delle im B2B\n"
+        "• Stagnation bei Lkw, Nutzfahrzeugen & Maschinen\n"
+        "• Kopplung an Ladeinfrastruktur (Wallbox, Depot)",
+    )
+    c.node(
+        "F5",
+        "5. Regulatorik & Nachhaltigkeit\n"
+        "• EU-Flottengrenzwerte, ESG- & CO₂-Reporting\n"
+        "• Batteriepass & SoH-Rücknahmestandards",
+    )
+    # Vertikale Reihenfolge F1 -> F2 -> F3 -> F4 -> F5 erzwingen
+    for a, b in [("F1", "F2"), ("F2", "F3"), ("F3", "F4"), ("F4", "F5")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Cluster 2: Operativer Druck & Marktreaktion
+with dot.subgraph(name="cluster_wirkung") as c:
+    c.attr(
+        label="Unmittelbare Marktwirkung",
+        style="rounded",
+        color="#2B6CB0",
+        fillcolor="#EBF8FF",
+        fontsize="11",
+        fontcolor="#1A365D",
+    )
+    c.node(
+        "W_Margen",
+        "Margen- & Kalkulationsdruck\n(Einzelvertrag statt Pauschalrate)",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    c.node(
+        "W_Komplex",
+        "Steigende Portfolio- & Prozesskomplexität\n(Antriebe, Daten, Rückgabe, Lade-Ökosystem)",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    c.node(
+        "W_Schnitt",
+        "Kampf um Kundenschnittstelle\n& Zweitmarkt-Vertrauen",
+        fillcolor="#FFFFFF",
+        color="#2B6CB0",
+        fontcolor="#1A365D",
+    )
+    for a, b in [("W_Margen", "W_Komplex"), ("W_Komplex", "W_Schnitt")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Cluster 3: Strategische Antworten der Anbieter
+with dot.subgraph(name="cluster_strategie") as c:
+    c.attr(
+        label="Gegenstrategien im Markt",
+        style="rounded,dashed",
+        color="#2F855A",
+        fillcolor="#F0FFF4",
+        fontsize="11",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "S1",
+        "Multi-Zyklus-Leasing\n(2./3. Nutzungszyklus,\nBuy-Back & SoH-Standards)",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "S2",
+        "Präzisere Risiko- & TCO-Modelle\n(Service-, km- & ESG-Transparenz)",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "S3",
+        "Digitale Plattformen &\nFull-Service-Ökosysteme\n(Abo-Module, Depot-Laden)",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    for a, b in [("S1", "S2"), ("S2", "S3")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Sichtbare Kanten: Herausforderungen -> Marktwirkung
+dot.edge("F1", "W_Margen", constraint="false")
+dot.edge("F1", "W_Komplex", constraint="false")
+dot.edge("F2", "W_Margen", constraint="false")
+dot.edge("F3", "W_Schnitt", constraint="false")
+dot.edge("F4", "W_Margen", constraint="false")
+dot.edge("F4", "W_Komplex", constraint="false")
+dot.edge("F5", "W_Komplex", constraint="false")
+dot.edge("F5", "W_Schnitt", style="dashed", constraint="false")
+
+# Sichtbare Kanten: Marktwirkung -> Gegenstrategien
+dot.edge("W_Margen", "S2", color="#2F855A", constraint="false")
+dot.edge("W_Komplex", "S1", color="#2F855A", constraint="false")
+dot.edge("W_Komplex", "S3", color="#2F855A", constraint="false")
+dot.edge("W_Schnitt", "S3", color="#2F855A", constraint="false")
+dot.edge("W_Schnitt", "S1", color="#2F855A", style="dashed", constraint="false")
+
+# Spalten-Zuordnung (Rang-Anker) über unsichtbare Hauptkette
+dot.edge("F1", "W_Margen", style="invis", weight="10")
+dot.edge("W_Margen", "S1", style="invis", weight="10")
+
+output_path = dot.render(filename="mobilitaetsleasing_2026_strukturwandel2", cleanup=True)
+#display(SVG(output_path))
+print(f"Grafik gespeichert unter: {output_path}")
+```
+
+![Herausforderungen](mobilitaetsleasing_2026_strukturwandel2.svg)
