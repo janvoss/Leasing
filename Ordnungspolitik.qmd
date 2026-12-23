@@ -165,6 +165,7 @@ print(f"Grafik gespeichert unter: {output_path}")
 
 ```{python}
 #| output: false
+#| echo: false
 
 from graphviz import Digraph
 # from IPython.display import display, SVG
