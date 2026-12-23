@@ -1,1 +1,144 @@
 # Leasing in der Transformation
+
+- Im Rahmen der Transformation hin zur Klimaneutralität kann **Leasing** ein **Lösungsbaustein** sein
+
+
+```{python}
+#| output: false
+
+from graphviz import Digraph
+# from IPython.display import display, SVG
+
+dot = Digraph(
+    name="Leasing_Rolle_Flottenerneuerung",
+    comment="Rolle des Leasings für Neuwagenmarkt und Flottenerneuerung",
+    format="svg"
+)
+
+dot.attr(
+    rankdir="TD",
+    bgcolor="white",
+    fontname="Liberation Serif", 
+    fontsize="14",
+    nodesep="0.45",
+    ranksep="0.95",
+    label="Rolle des Leasings für Neuwagenmarkt und Flottenerneuerung (DE 2025)",
+    labelloc="t"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fillcolor="#FAFAFA",
+    color="#4A5568",
+    penwidth="1.0",
+    fontname="Liberation Serif",
+    fontsize="10",
+    margin="0.16,0.11"
+)
+
+dot.attr(
+    "edge",
+    color="#4A5568",
+    arrowsize="0.7",
+    penwidth="1.0"
+)
+
+# Cluster 1: Zentrale Funktionen des Leasings (1-4 strikt von oben nach unten)
+with dot.subgraph(name="cluster_funktionen") as c:
+    c.attr(
+        label="Zentrale Funktionen im System",
+        style="rounded,dashed",
+        color="#A0AEC0",
+        fillcolor="#F7FAFC",
+        fontsize="11",
+        fontcolor="#2D3748"
+    )
+    c.node(
+        "F1",
+        "1. Absatzkanal für Neuwagen\n"
+        "• 52,4 % Leasinganteil (2024: 50,8 %)\n"
+        "• ~64–65 % des Mobilien-Leasings"
+    )
+    c.node(
+        "F2",
+        "2. Elektrifizierung & Risikopuffer\n"
+        "• ~65 % aller BEV-Neuzulassungen\n"
+        "• Schutz vor Wertverlust & Bündelung\n"
+        "  über Captives / Leasinggeber"
+    )
+    c.node(
+        "F3",
+        "3. Taktgeber der Flottenerneuerung\n"
+        "• 66,1 % gewerbliche Zulassungen\n"
+        "• Rotation alle 2–4 J. (vs. 6–10 J. Kauf)"
+    )
+    c.node(
+        "F4",
+        "4. Liquidität & Steueranreize\n"
+        "• Kapitalbindung vermeiden\n"
+        "• Dienstwagensteuer (0,25 % BEV /\n"
+        "  0,5 % PHEV bis 100.000 € BLP)"
+    )
+
+    # Erzwingt die vertikale Reihenfolge 1 -> 2 -> 3 -> 4 (auch lokal identisch)
+    c.edge("F1", "F2", style="invis", weight="100")
+    c.edge("F2", "F3", style="invis", weight="100")
+    c.edge("F3", "F4", style="invis", weight="100")
+
+# Cluster 2: Markt- & Diffusionsmechanismen
+with dot.subgraph(name="cluster_markt") as c:
+    c.attr(
+        label="Markt- & Diffusionsmechanismen",
+        style="rounded",
+        color="#2B6CB0",
+        fillcolor="#EBF8FF",
+        fontsize="11",
+        fontcolor="#1A365D"
+    )
+    c.node(
+        "M_Primaer",
+        "Skalierung neuer Antriebe\n& Planbarkeit im B2B-Fuhrpark",
+        fillcolor="#FFFFFF",
+        color="#2B6CB0",
+        fontcolor="#1A365D"
+    )
+    c.node(
+        "M_Sekundaer",
+        "Rückfluss junger Gebrauchtwagen\n(inkl. BEV) in den Zweitmarkt",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D"
+    )
+    c.edge("M_Primaer", "M_Sekundaer", style="dashed", color="#4A5568", weight="10")
+
+# Zielgröße: Gesamtsystem
+dot.node(
+    "Ziel",
+    "Beschleunigte Erneuerung &\nDekarbonisierung des Bestands\n(Zugang für breitere Haushalte)",
+    shape="box",
+    style="rounded,filled",
+    fillcolor="#EDF2F7",
+    color="#1A202C",
+    penwidth="1.5",
+    fontsize="11"
+)
+
+# Kanten: Funktionen -> Mechanismen
+dot.edge("F1", "M_Primaer", constraint = "false")
+dot.edge("F2", "M_Primaer", color="#2F855A", constraint = "false")
+dot.edge("F4", "M_Primaer", constraint = "false")
+dot.edge("F3", "M_Sekundaer", color="#2F855A", constraint = "false")
+
+# Kanten: Mechanismen -> Ziel
+dot.edge("M_Primaer", "Ziel", constraint = "false")
+dot.edge("M_Sekundaer", "Ziel", constraint = "false")
+
+output_path = dot.render(filename="leasing_flottenerneuerung_2025", cleanup=True)
+# display(SVG(output_path))
+print(f"Grafik gespeichert unter: {output_path}")
+
+```
+
+![Leasing als Lösungselement](leasing_flottenerneuerung_2025.svg)

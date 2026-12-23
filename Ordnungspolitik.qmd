@@ -2,4 +2,329 @@
 
 ## Das Konzept
 
+```{python}
+#| output: false
+
+from graphviz import Digraph
+#from IPython.display import display, SVG
+
+# Graph initialisieren (links nach rechts für den ordnungspolitischen Dreiklang)
+dot = Digraph(
+    name="Regulierung_Koharenz_Tradeoffs",
+    comment="Begründung, Kohärenzgebot und Transparenz bei Zielkonflikten",
+    format="svg",
+)
+
+# Globale Layout- und Stilattribute (ohne doppelte fontsize-Angaben)
+dot.attr(
+    rankdir="LR",
+    bgcolor="white",
+    fontname="Liberation Serif",
+    fontsize="14",
+    nodesep="0.40",
+    ranksep="0.90",
+  #  splines="ortho",
+    label=(
+        "Ordnungspolitischer Dreiklang staatlicher Regulierung\n"
+        "(Sparsam eingreifen – konsistent umsetzen – Zielkonflikte offen austragen)"
+    ),
+    labelloc="t",
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fillcolor="#FAFAFA",
+    color="#4A5568",
+    penwidth="1.0",
+    fontname="Liberation Serif",
+    fontsize="10",
+    margin="0.16,0.11",
+)
+
+dot.attr("edge", color="#4A5568", arrowsize="0.7", penwidth="1.0")
+
+# Cluster 1: Drei Prinzipien
+with dot.subgraph(name="cluster_prinzipien") as c:
+    c.attr(
+        label="Drei Grundsätze guter Regulierung",
+        style="rounded,dashed",
+        color="#A0AEC0",
+        fillcolor="#F7FAFC",
+        fontsize="11",
+        fontcolor="#2D3748",
+    )
+    c.node(
+        "P1",
+        "1. Sparsamkeits- & Begründungsprinzip\n"
+        "• Eingriff nur bei klarem Marktversagen\n"
+        "• Subsidiarität & Innovationsfähigkeit wahren",
+        fillcolor="#FFFFFF",
+        color="#2B6CB0",
+        fontcolor="#1A365D",
+    )
+    c.node(
+        "P2",
+        "2. Kohärenzgebot („Keine Selbstblockade“)\n"
+        "• Gesetzte Ziele nicht durch Folge- oder\n"
+        "  Detailregeln konterkarieren",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "P3",
+        "3. Transparenz bei Trade-offs\n"
+        "• Zielkonflikte offen benennen & gewichten\n"
+        "• Keine Illusion der Konfliktfreiheit",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    for a, b in [("P1", "P2"), ("P2", "P3")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Cluster 2: Gegenbild (Fehlformen)
+with dot.subgraph(name="cluster_fehler") as c:
+    c.attr(
+        label="Typische Fehlformen",
+        style="rounded",
+        color="#C53030",
+        fillcolor="#FFF5F5",
+        fontsize="11",
+        fontcolor="#9B2C2C",
+    )
+    c.node(
+        "F1",
+        "Überregulierung &\nBürokratielast",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    c.node(
+        "F2",
+        "Gas-und-Bremse-Effekt\n(doppelte Anpassungskosten)",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    c.node(
+        "F3",
+        "Verlagerung in Bilanzen,\nVerträge & Vollzug",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    for a, b in [("F1", "F2"), ("F2", "F3")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Cluster 3: Zielzustand
+with dot.subgraph(name="cluster_ziel") as c:
+    c.attr(
+        label="Ordnungspolitischer Zielzustand",
+        style="rounded,dashed",
+        color="#2F855A",
+        fillcolor="#F0FFF4",
+        fontsize="11",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "Z1",
+        "Verlässliche Rahmenordnung\n(geringere Risikoprämien,\nlegitimierte Abwägungen)",
+        fillcolor="#EDF2F7",
+        color="#1A202C",
+        penwidth="1.5",
+        fontsize="11",
+    )
+
+# Sichtbare Kanten (deterministische Rangfolge über constraint="false" bei Querverbindungen)
+dot.edge("P1", "F1", color="#C53030", style="dashed", constraint="false")
+dot.edge("P2", "F2", color="#C53030", style="dashed", constraint="false")
+dot.edge("P3", "F3", color="#C53030", style="dashed", constraint="false")
+
+dot.edge("P1", "Z1", color="#2B6CB0", constraint="false")
+dot.edge("P2", "Z1", color="#2F855A", constraint="false")
+dot.edge("P3", "Z1", color="#B7791F", constraint="false")
+
+# Spalten-Anker
+dot.edge("P1", "F1", style="invis", weight="10")
+dot.edge("F1", "Z1", style="invis", weight="10")
+
+# Als SVG speichern (ohne automatisches Öffnen eines Viewers)
+output_path = dot.render(filename="regulierung_koharenz_tradeoffs", cleanup=True)
+
+# Direkt im Notebook anzeigen
+# display(SVG(output_path))
+print(f"Grafik gespeichert unter: {output_path}")
+```
+
+![](regulierung_koharenz_tradeoffs.svg)
+
 ## Ordnung im Leasing
+
+```{python}
+#| output: false
+
+from graphviz import Digraph
+# from IPython.display import display, SVG
+
+# Graph initialisieren (links nach rechts: Prüfraster -> Leasing-Befund -> Trade-offs)
+dot = Digraph(
+    name="Leasing_Regulierung_Tradeoffs",
+    comment="Regulierungsprüfung und Trade-offs im Fahrzeugleasing",
+    format="svg",
+)
+
+dot.attr(
+    rankdir="LR",
+    bgcolor="white",
+    fontname="Liberation Serif",
+    fontsize="14",
+    nodesep="0.40",
+    ranksep="0.95",
+   # splines="ortho",
+    label=(
+        "Mobilitätsleasing als Lösungshebel: Regulierungsprüfung & Trade-offs\n"
+        "(Sparsamkeit – Kohärenz – offene Zielkonflikte)"
+    ),
+    labelloc="t",
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fillcolor="#FAFAFA",
+    color="#4A5568",
+    penwidth="1.0",
+    fontname="Liberation Serif",
+    fontsize="10",
+    margin="0.16,0.11",
+)
+
+dot.attr("edge", color="#4A5568", arrowsize="0.7", penwidth="1.0")
+
+# Spalte 1: Prüfraster
+with dot.subgraph(name="cluster_pruef") as c:
+    c.attr(
+        label="Prüfraster",
+        style="rounded,dashed",
+        color="#A0AEC0",
+        fillcolor="#F7FAFC",
+        fontsize="11",
+        fontcolor="#2D3748",
+    )
+    c.node(
+        "P_Spar",
+        "Sparsamkeit\n(Marktversagen vs. Fixkosten)",
+        fillcolor="#FFFFFF",
+        color="#2B6CB0",
+        fontcolor="#1A365D",
+    )
+    c.node(
+        "P_Koh",
+        "Kohärenz\n(Ziel vs. Folge-/Vertragsrecht)",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "P_Offen",
+        "Transparenz\n(Trade-offs explizit machen)",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    for a, b in [("P_Spar", "P_Koh"), ("P_Koh", "P_Offen")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Spalte 2: Befund im Fahrzeugleasing
+with dot.subgraph(name="cluster_leasing") as c:
+    c.attr(
+        label="Befund im Fahrzeugleasing",
+        style="rounded",
+        color="#2B6CB0",
+        fillcolor="#EBF8FF",
+        fontsize="11",
+        fontcolor="#1A365D",
+    )
+    c.node(
+        "L_Hebel",
+        "Lösungshebel der Wende\n• ~52,4 % Pkw / ~65 % BEV\n• Rotation 2–4 J. & Zweitmarkt",
+        fillcolor="#FFFFFF",
+        color="#2F855A",
+        fontcolor="#22543D",
+    )
+    c.node(
+        "L_Reibung",
+        "Regulatorische Reibung\n• BRUBEG/KWG & BürMoG-Debatte\n• VO 2019/631 & 2035-Unsicherheit\n• CCD2, IFRS 16 & BMJV-Schaden",
+        fillcolor="#FFFFFF",
+        color="#C53030",
+        fontcolor="#9B2C2C",
+    )
+    for a, b in [("L_Hebel", "L_Reibung")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Spalte 3: Explizite Trade-offs
+with dot.subgraph(name="cluster_tradeoffs") as c:
+    c.attr(
+        label="Zentrale Trade-offs",
+        style="rounded,dashed",
+        color="#B7791F",
+        fillcolor="#FFFFF0",
+        fontsize="11",
+        fontcolor="#744210",
+    )
+    c.node(
+        "T1",
+        "Tempo vs. Aufsichtstiefe\n(Flottendynamik vs. KMU-Last)",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    c.node(
+        "T2",
+        "Flexibilität vs. Kreditrecht\n(Abo/Option vs. CCD2-Prüfung)",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    c.node(
+        "T3",
+        "Klimaziel vs. Restwertstabilität\n(Quoten vs. Preis-/Schockschutz)",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    c.node(
+        "T4",
+        "Transparenz vs. Bilanzanreiz\n(SoH/IFRS 16 vs. Fuhrpark-Off-Balance)",
+        fillcolor="#FFFFFF",
+        color="#B7791F",
+        fontcolor="#744210",
+    )
+    for a, b in [("T1", "T2"), ("T2", "T3"), ("T3", "T4")]:
+        c.edge(a, b, style="invis", weight="100")
+
+# Kanten (deterministische Rangfolge über constraint="false" bei Querverbindungen)
+dot.edge("P_Spar", "L_Reibung", color="#C53030", constraint="false")
+dot.edge("P_Koh", "L_Hebel", color="#2F855A", constraint="false")
+dot.edge("P_Koh", "L_Reibung", color="#C53030", style="dashed", constraint="false")
+
+dot.edge("L_Reibung", "T1", color="#B7791F", constraint="false")
+dot.edge("L_Reibung", "T2", color="#B7791F", constraint="false")
+dot.edge("L_Hebel", "T3", color="#2F855A", style="dashed", constraint="false")
+dot.edge("P_Offen", "T4", color="#B7791F", constraint="false")
+
+# Spalten-Anker
+dot.edge("P_Spar", "L_Hebel", style="invis", weight="10")
+dot.edge("L_Hebel", "T1", style="invis", weight="10")
+
+output_path = dot.render(filename="leasing_regulierung_tradeoffs", cleanup=True)
+# display(SVG(output_path))
+print(f"Grafik gespeichert unter: {output_path}")
+
+```
+
+![Ordnungspolitik für den Leasingsektor](leasing_regulierung_tradeoffs.svg)
